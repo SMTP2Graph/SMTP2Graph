@@ -60,11 +60,11 @@ jobs:
 
       - name: Run standard test on ${{ inputs.useArch || '(skipped)' }}
         if: ${{ inputs.useArch }}
-        run: docker run --rm --platform linux/${{ inputs.useArch }} -v $PWD:/usr/src/app -w /usr/src/app node:24 npm run test:receive -- --serverFile=dist/${{ inputs.binaryName }} --reporter json --reporter-option output=test-results.json
+        run: docker run --rm --platform linux/${{ inputs.useArch }} -v $PWD:/usr/src/app -w /usr/src/app node:24 npm run test -- --serverFile=dist/${{ inputs.binaryName }} --reporter json --reporter-option output=test-results.json
 
       - name: Run standard tests
         if: ${{ ! inputs.useArch }}
-        run: npm run test:receive -- --serverFile=dist/${{ inputs.binaryName }} --reporter json --reporter-option output=test-results.json
+        run: npm run test -- --serverFile=dist/${{ inputs.binaryName }} --reporter json --reporter-option output=test-results.json
 
       - name: Test report
         uses: phoenix-actions/test-reporting@v12
