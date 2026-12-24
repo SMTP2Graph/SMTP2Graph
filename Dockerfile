@@ -15,4 +15,4 @@ RUN chmod +x /bin/test.sh
 WORKDIR /data
 VOLUME /data
 EXPOSE 587
-ENTRYPOINT startup.sh
+ENTRYPOINT ["startup.sh"]
